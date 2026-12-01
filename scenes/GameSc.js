@@ -16,7 +16,7 @@ var lowerDrift;
 var upperDriftAmount;
 var lowerDriftAmount;
 var fenceCount;
-var fence;
+var currentFence;
 var photo;
 var fenceHurdle;
 var fenceCollider;
@@ -2784,17 +2784,17 @@ if(fourthFinish == false){
     	
     	
         
-        fence = fenceGroup.create(windowWidth * 2, windowHeight - (330*scaleFactor), 'fence');
+        currentFence = fenceGroup.create(windowWidth * 2, windowHeight - (330*scaleFactor), 'fence');
         
-        fence.setScale(scaleFactor*5, scaleFactor*5);
-        fence.setSize(scaleFactor*60, scaleFactor*110).setOffset(scaleFactor*20, scaleFactor*40);
-        fence.body.velocity.x = (-540 * goSpeed * scaleFactor); 
-        fence.depth = 14;
-        //this.adhoards(fence.body.velocity.x);
+        currentFence.setScale(scaleFactor*5, scaleFactor*5);
+        currentFence.setSize(scaleFactor*60, scaleFactor*110).setOffset(scaleFactor*20, scaleFactor*40);
+        currentFence.body.velocity.x = (-540 * goSpeed * scaleFactor); 
+        currentFence.depth = 14;
+        //this.adhoards(currentFence.body.velocity.x);
         // velocity used  to be -330 
      //liveFence = true;
-        fence.checkWorldBounds = true;
-        fence.outOfBoundsKill = true;
+        currentFence.checkWorldBounds = true;
+        currentFence.outOfBoundsKill = true;
         
         if (this.isFenceAlive) {
             fenceCollider = this.physics.add.overlap(fenceGroup, horse, this.jumpFence, null, this);

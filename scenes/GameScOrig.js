@@ -7,7 +7,7 @@
 var fenceGroup;
 var fenceQty = 8;
 var fenceCount = 0;
-var fence;
+var currentFence;
 var fenceHurdle = false;
 var fenceCollider;
 
@@ -255,12 +255,12 @@ class GameSc extends Phaser.Scene {
 
     addOneFence() {
         
-        fence = fenceGroup.create(windowWidth * 2, windowHeight - 190, 'fence');
-        fence.setScale(0.5, 0.5);
-        fence.setSize(300, 550).setOffset(80, 56);
-        fence.body.velocity.x = -500;  
-        fence.checkWorldBounds = true;
-        fence.outOfBoundsKill = true;
+        currentFence = fenceGroup.create(windowWidth * 2, windowHeight - 190, 'fence');
+        currentFence.setScale(0.5, 0.5);
+        currentFence.setSize(300, 550).setOffset(80, 56);
+        currentFence.body.velocity.x = -500;  
+        currentFence.checkWorldBounds = true;
+        currentFence.outOfBoundsKill = true;
         
         if (this.isFenceAlive) {
             fenceCollider = this.physics.add.overlap(fenceGroup, horse, this.jumpFence, null, this);
