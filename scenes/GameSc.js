@@ -262,7 +262,6 @@ currentUser = 100;
 
 // P toggles pause/resume. A paused Phaser scene stops handling its own
 // keyboard input, so listen on the document instead.
-this.pauseOverlay = null;
 this.isGamePaused = false;
 this.onPauseKey = (e) => {
 	if (e.code !== 'KeyP' || e.repeat) { return; }
@@ -1481,22 +1480,13 @@ currentUser = 100;
     
 
     togglePause() {
-        // (Phaser 3.11 has no scene.isPaused() or add.rectangle, hence the flag and Graphics.)
+        // (Phaser 3.11 has no scene.isPaused(), hence the flag.)
         if (this.isGamePaused) {
             this.isGamePaused = false;
-            if (this.pauseOverlay) { this.pauseOverlay.destroy(); this.pauseOverlay = null; }
             this.sound.resumeAll();
             this.scene.resume();
         } else {
             this.isGamePaused = true;
-            const cam = this.cameras.main;
-            const shade = this.add.graphics();
-            shade.fillStyle(0x000000, 0.4);
-            shade.fillRect(0, 0, cam.width, cam.height);
-            const label = this.add.text(cam.width / 2, cam.height / 2, 'PAUSED', {
-                fontFamily: 'Arial', fontSize: Math.round(cam.height / 8) + 'px', color: '#ffffff'
-            }).setOrigin(0.5);
-            this.pauseOverlay = this.add.container(0, 0, [shade, label]).setScrollFactor(0).setDepth(10000);
             this.sound.pauseAll();
             this.scene.pause();
         }
