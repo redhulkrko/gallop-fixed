@@ -260,6 +260,19 @@ pKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.P);
 qKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.Q);
 currentUser = 100;
 
+// P toggles pause/resume. A paused Phaser scene stops handling its own
+// keyboard input, so listen on the document instead.
+this.isGamePaused = false;
+this.onPauseKey = (e) => {
+	if (e.code !== 'KeyP' || e.repeat) { return; }
+	this.togglePause();
+};
+document.addEventListener('keydown', this.onPauseKey);
+this.events.once('shutdown', () => {
+	document.removeEventListener('keydown', this.onPauseKey);
+	if (this.isGamePaused) { this.isGamePaused = false; this.sound.resumeAll(); }
+});
+
 
 
 fenceQty = Math.round(3.1 + (horseQty/2));
@@ -1465,8 +1478,20 @@ currentUser = 100;
         
     }
     
-     
-     
+
+    togglePause() {
+        // (Phaser 3.11 has no scene.isPaused(), hence the flag.)
+        if (this.isGamePaused) {
+            this.isGamePaused = false;
+            this.sound.resumeAll();
+            this.scene.resume();
+        } else {
+            this.isGamePaused = true;
+            this.sound.pauseAll();
+            this.scene.pause();
+        }
+    }
+
     render() {
   //this.debug.body(horseGroup);
   //game.debug.geom(horseGroup.getBounds());
